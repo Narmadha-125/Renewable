@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hydro Energy India</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(to right,#003366,#004d66);
+color:white;
+text-align:center;
+animation:fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.section{padding:40px;}
+
+h1{
+font-size:40px;
+color:cyan;
+text-shadow:0 0 15px cyan;
+margin-bottom:20px;
+}
+
+img{
+width:80%;
+max-width:900px;
+border-radius:20px;
+margin:30px 0;
+box-shadow:0 0 30px cyan;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.content{
+max-width:1000px;
+margin:auto;
+line-height:1.8;
+font-size:18px;
+text-align:justify;
+}
+
+.counter{
+font-size:30px;
+margin:30px 0;
+color:cyan;
+font-weight:bold;
+}
+
+a{
+display:inline-block;
+margin-top:40px;
+padding:12px 25px;
+background:cyan;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+transition:0.3s;
+}
+
+a:hover{
+background:white;
+transform:scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="section">
+
+<h1>💧 Hydro Energy in India</h1>
+
+<img src="hydro.jpeg" alt="Hydro Energy">
+
+<div class="counter">
+Installed Capacity: <span id="hydroCount">0</span> GW
+</div>
+
+<div class="content">
+<p>
+Hydropower is one of India’s oldest renewable energy sources.
+Major hydro states include Himachal Pradesh and Uttarakhand.
+Large dams like Tehri support national grid stability.
+Hydropower plays a major role in peak load balancing.
+</p>
+</div>
+
+<a href="index.html">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function animateValue(id,start,end,duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current>=end){clearInterval(timer);}
+},stepTime);
+}
+animateValue("hydroCount",0,50,2000);
+</script>
+
+</body>
+</html>

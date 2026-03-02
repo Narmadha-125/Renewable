@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>India Energy Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(to right,#000000,#111111);
+color:white;
+animation:fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+background:linear-gradient(90deg,#00f5a0,#00d9f5);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.summary{
+max-width:1000px;
+margin:20px auto;
+line-height:1.8;
+font-size:18px;
+text-align:justify;
+}
+
+.stats{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+}
+
+.card{
+background:#1a1a1a;
+padding:30px;
+width:220px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,255,200,0.4);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 0 40px rgba(0,255,200,0.8);
+}
+
+.value{
+font-size:35px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.section{
+margin-top:60px;
+}
+
+ul{
+text-align:left;
+max-width:700px;
+margin:20px auto;
+line-height:1.8;
+font-size:18px;
+}
+
+a{
+display:inline-block;
+margin-top:40px;
+padding:12px 25px;
+background:#00f5a0;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+transition:0.3s;
+}
+
+a:hover{
+background:white;
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🇮🇳 India Renewable Energy Dashboard</h1>
+
+<div class="summary">
+India is one of the fastest-growing renewable energy markets in the world.
+The country aims to achieve 500 GW of non-fossil fuel capacity by 2030.
+Renewable energy plays a crucial role in reducing carbon emissions,
+improving energy security, and supporting sustainable development.
+Solar, wind, hydro, and nuclear power are the key pillars of India’s clean energy transition.
+</div>
+
+<div class="stats">
+
+<div class="card">
+Solar
+<div class="value"><span id="solar">0</span> GW</div>
+</div>
+
+<div class="card">
+Wind
+<div class="value"><span id="wind">0</span> GW</div>
+</div>
+
+<div class="card">
+Hydro
+<div class="value"><span id="hydro">0</span> GW</div>
+</div>
+
+<div class="card">
+Nuclear
+<div class="value"><span id="nuclear">0</span> GW</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>🔝 Leading States by Energy Type</h2>
+
+<ul>
+<li><b>Solar:</b> Rajasthan, Gujarat, Karnataka</li>
+<li><b>Wind:</b> Tamil Nadu, Gujarat, Maharashtra</li>
+<li><b>Hydro:</b> Himachal Pradesh, Uttarakhand, Arunachal Pradesh</li>
+<li><b>Nuclear:</b> Tamil Nadu, Maharashtra, Gujarat</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>🎯 2030 Energy Goals</h2>
+
+<ul>
+<li>280 GW Solar Capacity</li>
+<li>140 GW Wind Capacity</li>
+<li>Expansion of Offshore Wind Projects</li>
+<li>Increased Nuclear Power Expansion</li>
+<li>Reduced Coal Dependency</li>
+</ul>
+</div>
+
+<a href="index.html">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function animateValue(id,start,end,duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current>=end){clearInterval(timer);}
+},stepTime);
+}
+
+animateValue("solar",0,75,2000);
+animateValue("wind",0,45,2000);
+animateValue("hydro",0,50,2000);
+animateValue("nuclear",0,7,2000);
+</script>
+
+</body>
+</html>

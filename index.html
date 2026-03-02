@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renewable Energy India</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:url("https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=80") no-repeat center center/cover;
+color:white;
+overflow-x:hidden;
+}
+
+.overlay{
+background:rgba(0,0,0,0.75);
+min-height:100vh;
+padding:40px;
+text-align:center;
+backdrop-filter:blur(6px);
+animation:fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Typing Effect */
+.typing{
+font-size:3.5rem;
+font-weight:900;
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 4s steps(40,end) forwards, blink 0.7s infinite;
+margin-bottom:30px;
+}
+
+@keyframes typing{
+to{width:100%;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+.map-container img{
+width:400px;
+max-width:90%;
+border-radius:25px;
+box-shadow:0 0 40px cyan;
+margin-bottom:40px;
+transition:0.5s;
+}
+
+.map-container img:hover{
+transform:scale(1.05);
+}
+
+.button-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:40px;
+max-width:900px;
+margin:auto;
+}
+
+.energy-btn{
+padding:45px 20px;
+font-size:1.2rem;
+font-weight:600;
+text-decoration:none;
+color:white;
+transition:0.4s;
+box-shadow:0 0 25px rgba(0,255,200,0.6);
+display:flex;
+align-items:center;
+justify-content:center;
+animation:float 3s infinite ease-in-out;
+}
+
+/* Floating Animation */
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.solar{
+background:linear-gradient(45deg,#f7971e,#ffd200);
+border-radius:50%;
+}
+
+.wind{
+background:linear-gradient(45deg,#56ccf2,#2f80ed);
+clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+
+.hydro{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+border-radius:40% 60% 60% 40%;
+}
+
+.nuclear{
+background:linear-gradient(45deg,#11998e,#38ef7d);
+clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
+}
+
+.energy-btn:hover{
+transform:scale(1.2);
+box-shadow:0 0 50px white;
+}
+
+/* Counter Section */
+.stats{
+margin-top:60px;
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.stat{
+font-size:2rem;
+font-weight:bold;
+color:#00f5a0;
+}
+
+.footer{
+margin-top:50px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="typing">🌍 Renewable Energy of India ⚡</div>
+<div>
+<a href="india.html">
+<img src="india.png" alt="India Map">
+</a>
+</div>
+
+<div class="button-grid">
+<a href="solar.html" class="energy-btn solar">☀ Solar</a>
+<a href="wind.html" class="energy-btn wind">🌬 Wind</a>
+<a href="hydro.html" class="energy-btn hydro">💧 Hydro</a>
+<a href="nuclear.html" class="energy-btn nuclear">⚛ Nuclear</a>
+</div>
+
+<!-- Animated Counters -->
+<div class="stats">
+<div class="stat"><span id="solarCount">0</span> GW Solar</div>
+<div class="stat"><span id="windCount">0</span> GW Wind</div>
+<div class="stat"><span id="hydroCount">0</span> GW Hydro</div>
+<div class="stat"><span id="nuclearCount">0</span> GW Nuclear</div>
+</div>
+
+<div class="footer">
+website done by Narmadha - 23ucs072
+</div>
+
+</div>
+
+<script>
+function animateValue(id, start, end, duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=end>start?1:-1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current==end){
+clearInterval(timer);
+}
+},stepTime);
+}
+
+animateValue("solarCount",0,75,2000);
+animateValue("windCount",0,45,2000);
+animateValue("hydroCount",0,50,2000);
+animateValue("nuclearCount",0,7,2000);
+</script>
+
+</body>
+</html>

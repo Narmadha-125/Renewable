@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nuclear Energy India</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(to right,#001a00,#003300);
+color:white;
+text-align:center;
+animation:fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.section{padding:40px;}
+
+h1{
+font-size:40px;
+color:lime;
+text-shadow:0 0 15px lime;
+margin-bottom:20px;
+}
+
+img{
+width:80%;
+max-width:900px;
+border-radius:20px;
+margin:30px 0;
+box-shadow:0 0 30px lime;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.content{
+max-width:1000px;
+margin:auto;
+line-height:1.8;
+font-size:18px;
+text-align:justify;
+}
+
+.counter{
+font-size:30px;
+margin:30px 0;
+color:lime;
+font-weight:bold;
+}
+
+a{
+display:inline-block;
+margin-top:40px;
+padding:12px 25px;
+background:lime;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+transition:0.3s;
+}
+
+a:hover{
+background:white;
+transform:scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="section">
+
+<h1>⚛ Nuclear Energy in India</h1>
+
+<img src="nuclear.jpeg" alt="Nuclear Energy">
+
+<div class="counter">
+Installed Capacity: <span id="nuclearCount">0</span> GW
+</div>
+
+<div class="content">
+<p>
+Nuclear power supports India’s clean energy transition.
+Major plants include Kudankulam and Tarapur.
+It provides stable baseload electricity with low carbon emissions.
+India is expanding nuclear capacity to strengthen energy security.
+</p>
+</div>
+
+<a href="index.html">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function animateValue(id,start,end,duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current>=end){clearInterval(timer);}
+},stepTime);
+}
+animateValue("nuclearCount",0,7,2000);
+</script>
+
+</body>
+</html>
